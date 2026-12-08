@@ -28,34 +28,37 @@ function ServicePage() {
         description={service.description}
       />
       <section className="page-content">
-        <div className="page-container grid gap-7 md:grid-cols-2">
-          <section className="content-item">
-            <h2 className="text-xl font-extrabold">When you might need this service</h2>
-            <p className="mt-3 leading-7 text-muted-foreground">{service.problem}</p>
-            <h3 className="mt-5 font-extrabold">Who it helps</h3>
-            <p className="mt-2 leading-7 text-muted-foreground">{service.audience}</p>
-          </section>
-          <section className="content-item">
-            <h2 className="text-xl font-extrabold">How FinMy3 can help</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-muted-foreground">
-              {service.offerings.map((offering) => (
-                <li key={offering}>{offering}</li>
+        <div className="page-container grid items-start gap-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="space-y-8">
+            <section>
+              <h2 className="text-xl font-extrabold">Who this is for</h2>
+              <p className="mt-3 leading-7 text-muted-foreground">{service.problem}</p>
+              <p className="mt-2 leading-7 text-muted-foreground">{service.audience}</p>
+            </section>
+            <section>
+              <h2 className="text-xl font-extrabold">What we do</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-muted-foreground">
+                {service.offerings.map((offering) => (
+                  <li key={offering}>{offering}</li>
+                ))}
+              </ul>
+              <p className="mt-2 leading-7 text-muted-foreground">{service.benefit}</p>
+            </section>
+            <section className="border-t border-border pt-6">
+              <h2 className="text-xl font-extrabold">Frequently asked questions</h2>
+              {service.faq.map(([question, answer]) => (
+                <div key={question} className="mt-5">
+                  <h3 className="font-extrabold">{question}</h3>
+                  <p className="mt-2 leading-7 text-muted-foreground">{answer}</p>
+                </div>
               ))}
-            </ul>
-            <h3 className="mt-5 font-extrabold">What it helps you do</h3>
-            <p className="mt-2 leading-7 text-muted-foreground">{service.benefit}</p>
-          </section>
-          <section className="content-item md:col-span-2">
-            <h2 className="text-xl font-extrabold">Frequently asked questions</h2>
-            {service.faq.map(([question, answer]) => (
-              <div key={question} className="mt-5">
-                <h3 className="font-extrabold">{question}</h3>
-                <p className="mt-2 leading-7 text-muted-foreground">{answer}</p>
-              </div>
-            ))}
-          </section>
-          <section className="content-item">
-            <h2 className="text-xl font-extrabold">Related services</h2>
+            </section>
+          </div>
+          <aside className="content-item">
+            <Button asChild variant="brand">
+              <Link to="/contact">Talk to FinMy3</Link>
+            </Button>
+            <h2 className="mt-6 font-extrabold">Related services</h2>
             <ul className="mt-3 space-y-2">
               {service.related.map((related) => (
                 <li key={related}>
@@ -69,17 +72,7 @@ function ServicePage() {
                 </li>
               ))}
             </ul>
-          </section>
-          <section className="content-item">
-            <h2 className="text-xl font-extrabold">Discuss your business needs</h2>
-            <p className="mt-3 leading-7 text-muted-foreground">
-              Tell us what you are working through. We can discuss the scope and timelines that
-              would fit your business.
-            </p>
-            <Button asChild variant="brand" className="mt-4">
-              <Link to="/contact">Send a business enquiry</Link>
-            </Button>
-          </section>
+          </aside>
         </div>
       </section>
     </>

@@ -5,6 +5,20 @@ const server = new URL(process.argv[2] ?? "http://127.0.0.1:4173");
 const canonical = "https://finmy3global.com";
 const fetchPath = (path, options) => fetch(new URL(path, server), options);
 
+if (server.origin === canonical) {
+  const path = "/services/virtual-cfo?source=check";
+  const apex = await fetchPath(path, { redirect: "manual" });
+  assert.equal(
+    apex.status,
+    200,
+    "The HTTPS apex must serve the page directly. Check Vercel's domain redirect settings.",
+  );
+
+  const www = await fetch("https://www.finmy3global.com" + path, { redirect: "manual" });
+  assert.equal(www.status, 308, "Vercel must permanently redirect www to the HTTPS apex.");
+  assert.equal(www.headers.get("location"), canonical + path);
+}
+
 const sitemapResponse = await fetchPath("/sitemap.xml");
 assert.equal(sitemapResponse.status, 200);
 assert.match(sitemapResponse.headers.get("content-type"), /application\/xml/);

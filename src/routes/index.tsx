@@ -50,7 +50,7 @@ function Index() {
           <div className="hero-copy">
             <p className="eyebrow"><Sparkles size={15} aria-hidden="true" /> Financial clarity for your next move</p>
             <h1 className="display-title mt-5">Smarter Financial Decisions. <span className="text-brand">Stronger Businesses.</span></h1>
-            <p className="hero-description mt-5">FinMy3Global provides financial consulting, accounting and bookkeeping, virtual CFO support, and financial planning for startups and growing businesses.</p>
+            <p className="hero-description mt-5">We help startups and growing businesses keep their books, understand their cash flow, and plan what they can afford next.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="brand" size="lg" className="!text-white"><a href="/services">Explore Our Services <ArrowRight aria-hidden="true" /></a></Button>
               <Button asChild variant="outline" size="lg"><a href="/contact">Get Started <ArrowUpRight aria-hidden="true" /></a></Button>
@@ -114,31 +114,31 @@ function Index() {
 
       <section className="section-block bg-background">
         <div className="page-container">
-          <SectionHeading eyebrow="Financial support that fits" title="Good decisions start with a clear picture" description="From day-to-day visibility to long-range planning, FinMy3 helps make financial information useful in the moments that matter." />
-          <div className="mt-12"><ServiceGrid limit={3} /></div>
+          <SectionHeading title="Financial consulting services" />
+          <div className="mt-7"><ServiceGrid limit={3} /></div>
           <div className="mt-8 flex justify-center"><ServicesLink /></div>
         </div>
       </section>
 
       <section className="section-block feature-band">
         <div className="page-container">
-          <SectionHeading eyebrow="Why FinMy3" title="Financial expertise, grounded in your business" description="Build a stronger view of your finances with support shaped around your goals and working reality." />
-          <div className="mt-12"><WhyFinMy3 /></div>
+          <SectionHeading title="Why work with FinMy3?" />
+          <div className="mt-7"><WhyFinMy3 /></div>
         </div>
       </section>
 
       <section className="section-block bg-muted/50">
         <div className="page-container">
-          <SectionHeading eyebrow="Who we help" title="Support for every stage of business" description="Financial needs change as businesses evolve. The right support should change with them." />
-          <div className="mt-12"><SolutionsPreview /></div>
+          <SectionHeading title="Who we work with" />
+          <div className="mt-7"><SolutionsPreview /></div>
           <div className="mt-8 text-center"><Button asChild variant="outline"><a href="/solutions">Explore solutions <ArrowRight aria-hidden="true" /></a></Button></div>
         </div>
       </section>
 
       <section className="section-block bg-background">
         <div className="page-container">
-          <SectionHeading eyebrow="How we work" title="A considered way forward" description="A collaborative process that starts with your questions and stays focused on practical next steps." />
-          <div className="mt-12"><ProcessSteps /></div>
+          <SectionHeading title="How we work" />
+          <div className="mt-7"><ProcessSteps /></div>
         </div>
       </section>
 

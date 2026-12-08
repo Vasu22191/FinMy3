@@ -42,14 +42,14 @@ export function SectionHeading({
   title,
   description,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
 }) {
   return (
     <div className="section-heading">
-      <p className="eyebrow justify-center">{eyebrow}</p>
-      <h2 className="section-title mt-3">{title}</h2>
+      {eyebrow && <p className="eyebrow mb-3 justify-center">{eyebrow}</p>}
+      <h2 className="section-title">{title}</h2>
       {description && <p className="mt-4 leading-7 text-muted-foreground">{description}</p>}
     </div>
   );
@@ -142,9 +142,8 @@ export function ContactCallout() {
     <section className="section-block feature-band">
       <div className="page-container flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div className="max-w-2xl">
-          <p className="eyebrow text-primary-foreground">A clearer financial picture starts here</p>
-          <h2 className="mt-3 text-3xl font-extrabold leading-tight text-primary-foreground md:text-4xl">
-            Let’s make your next decision a more confident one.
+          <h2 className="text-3xl font-extrabold leading-tight text-primary-foreground md:text-4xl">
+            Need help with your business finances?
           </h2>
         </div>
         <Button asChild variant="secondary" size="lg">

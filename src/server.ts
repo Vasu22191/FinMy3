@@ -2,7 +2,6 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { siteOrigin } from "./lib/seo";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -52,15 +51,6 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
-      if (url.hostname === "www.finmy3global.com" || url.hostname === "finmy3global.com") {
-        const canonicalOrigin = new URL(siteOrigin);
-        if (url.origin !== canonicalOrigin.origin) {
-          url.protocol = canonicalOrigin.protocol;
-          url.host = canonicalOrigin.host;
-          url.port = "";
-          return Response.redirect(url, 308);
-        }
-      }
       if ((request.method === "GET" || request.method === "HEAD") && /[^/]\/$/.test(url.pathname)) {
         url.pathname = url.pathname.slice(0, -1);
         return Response.redirect(url, 308);

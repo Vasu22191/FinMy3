@@ -291,11 +291,10 @@
 
 @utility hero-grid {
   display: grid;
-  min-height: 43rem;
   grid-template-columns: minmax(0, 0.9fr) minmax(28rem, 1.1fr);
   align-items: center;
   gap: 3rem;
-  padding-block: 5rem 6rem;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
 }
 
 @utility hero-copy {
@@ -407,7 +406,7 @@
 }
 
 @utility section-block {
-  padding-block: 6rem;
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
 }
 
 @utility section-heading {
@@ -556,11 +555,11 @@
 
 @utility page-hero {
   background: linear-gradient(115deg, var(--brand-soft), var(--background) 70%);
-  padding-block: 5rem 4.5rem;
+  padding-block: clamp(1.75rem, 4vw, 3.25rem);
 }
 
 @utility page-content {
-  padding-block: 4rem 6rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
 }
 
 @utility content-grid {
@@ -812,7 +811,7 @@
 }
 
 @media (max-width: 900px) {
-  .hero-grid { min-height: auto; grid-template-columns: 1fr; gap: 1rem; padding-block: 4.5rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .hero-copy { max-width: 44rem; }
   .hero-artwork { max-width: 43rem; margin-inline: auto; width: 100%; }
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -828,13 +827,11 @@
   .site-header-inner { min-height: 4.4rem; }
   .desktop-nav, .desktop-cta { display: none; }
   .mobile-menu-trigger { display: inline-flex; }
-  .hero-grid { padding-block: 3.5rem 4rem; }
   .hero-artwork { padding: 1rem 0 0; max-width: 100%; }
   .dashboard-content { gap: 1rem; padding: 1rem; }
   .dashboard-topbar { padding: 0.95rem 1rem; }
   .chart-canvas { min-height: 9rem; }
   .float-note { display: none; }
-  .section-block { padding-block: 4rem; }
   .service-grid, .content-grid, .feature-grid, .steps-grid, .form-grid { grid-template-columns: 1fr; }
   .audience-grid {
     display: flex;
