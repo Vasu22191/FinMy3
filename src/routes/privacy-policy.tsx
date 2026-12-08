@@ -1,5 +1,4 @@
-import { breadcrumbs, pageHead } from "@/lib/seo";
-import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
+import { pageHead } from "@/lib/seo";
 import { AnalyticsPreference } from "@/components/analytics";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -10,8 +9,6 @@ export const Route = createFileRoute("/privacy-policy")({
 
 function PrivacyPolicyPage() {
   return (
-    <>
-      <SiteBreadcrumbs trail={breadcrumbs("/privacy-policy")} />
     <section className="page-content">
       <div className="page-container max-w-4xl">
         <p className="eyebrow">FinMy3</p>
@@ -42,6 +39,5 @@ function PrivacyPolicyPage() {
         </div>
       </div>
     </section>
-    </>
   );
 }

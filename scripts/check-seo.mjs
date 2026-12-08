@@ -83,16 +83,17 @@ for (const url of urls) {
   assert.equal(byType.get("WebPage").url, url.href);
   assert.equal(byType.get("WebSite").publisher["@id"], byType.get("Organization")["@id"]);
   assert.equal(byType.get("Organization").contactPoint["@type"], "ContactPoint");
-  if (url.pathname !== "/") {
+  if (url.pathname.startsWith("/services/")) {
     const trail = byType.get("BreadcrumbList").itemListElement;
     assert.equal(trail.at(-1).item, url.href);
     assert.equal(doc.querySelectorAll('nav[aria-label="Breadcrumb"] li').length, trail.length);
-  }
-  if (url.pathname.startsWith("/services/")) {
     assert.equal(byType.get("Service").name, doc.querySelector("h1").textContent);
     assert.equal(byType.get("Service").url, url.href);
     assert(doc.querySelector("main").textContent.includes("Frequently asked questions"));
     assert(doc.querySelector('main a[href="/contact"]'));
+  } else {
+    assert(!byType.has("BreadcrumbList"), url.pathname);
+    assert(!doc.querySelector('nav[aria-label="Breadcrumb"]'), url.pathname);
   }
   if (url.pathname === "/contact") {
     assert(doc.querySelector("main form"), "enquiry form missing from initial HTML");

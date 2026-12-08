@@ -1,5 +1,4 @@
-import { breadcrumbs, pageHead } from "@/lib/seo";
-import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ContactCallout, PageIntro, ServiceGrid } from "@/components/finmytri-sections";
@@ -12,7 +11,6 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <>
-      <SiteBreadcrumbs trail={breadcrumbs("/services")} />
       <PageIntro
         eyebrow="Our Services"
         title="Financial Consulting Services"

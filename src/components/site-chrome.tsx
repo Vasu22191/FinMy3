@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowRight, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
@@ -141,6 +141,10 @@ export function SiteFooter() {
             <a className="footer-link" href={`mailto:${contactEmail}`}>
               {contactEmail}
             </a>
+            <p className="flex items-start gap-1.5 text-[0.84rem] text-muted-foreground">
+              <MapPin className="mt-0.5 shrink-0" size={14} aria-hidden="true" />
+              <span>Bengaluru, Karnataka, India</span>
+            </p>
             <Link className="footer-link" to="/contact">
               Contact Us
             </Link>

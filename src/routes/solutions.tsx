@@ -1,5 +1,4 @@
-import { breadcrumbs, pageHead } from "@/lib/seo";
-import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, BriefcaseBusiness, ChartNoAxesCombined, Globe2, Rocket } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -18,7 +17,6 @@ export const Route = createFileRoute("/solutions")({
 function SolutionsPage() {
   return (
     <>
-      <SiteBreadcrumbs trail={breadcrumbs("/solutions")} />
       <PageIntro eyebrow="Solutions" title="Financial guidance shaped around your stage" description="Every business has different questions. FinMy3 helps connect the financial work to the needs and opportunities in front of you." />
       <section className="page-content">
         <div className="page-container grid gap-4">

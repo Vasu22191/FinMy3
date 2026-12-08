@@ -1,5 +1,4 @@
-import { breadcrumbs, contactEmail, pageHead } from "@/lib/seo";
-import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
+import { contactEmail, pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, MessageCircle, ShieldCheck } from "lucide-react";
 
@@ -15,7 +14,6 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <>
-      <SiteBreadcrumbs trail={breadcrumbs("/contact")} />
       <PageIntro eyebrow="Contact FinMy3" title="Tell us what your business is working through" description="Share a little about your financial priorities and the kind of support you are looking for." />
       <section className="page-content">
         <div className="page-container contact-layout">

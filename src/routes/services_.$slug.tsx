@@ -21,7 +21,7 @@ function ServicePage() {
 
   return (
     <>
-      <SiteBreadcrumbs trail={breadcrumbs("/services", slug)} />
+      <SiteBreadcrumbs trail={breadcrumbs(slug)} />
       <PageIntro
         eyebrow="FinMy3Global services"
         title={service.name}

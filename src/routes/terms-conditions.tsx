@@ -1,5 +1,4 @@
-import { breadcrumbs, pageHead } from "@/lib/seo";
-import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/terms-conditions")({
@@ -9,8 +8,6 @@ export const Route = createFileRoute("/terms-conditions")({
 
 function TermsPage() {
   return (
-    <>
-      <SiteBreadcrumbs trail={breadcrumbs("/terms-conditions")} />
     <section className="page-content">
       <div className="page-container max-w-4xl">
         <p className="eyebrow">FinMy3</p>
@@ -36,6 +33,5 @@ function TermsPage() {
         </div>
       </div>
     </section>
-    </>
   );
 }

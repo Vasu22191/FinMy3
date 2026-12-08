@@ -55,15 +55,12 @@ type PagePath = keyof typeof pages;
 const organizationId = siteOrigin + "/#organization";
 const websiteId = siteOrigin + "/#website";
 
-export function breadcrumbs(path: PagePath, serviceSlug?: ServiceSlug) {
-  if (path === "/") return [];
-  const trail = [
+export function breadcrumbs(serviceSlug: ServiceSlug) {
+  return [
     { name: pages["/"].label, url: "/" },
-    { name: pages[path].label, url: path },
+    { name: pages["/services"].label, url: "/services" },
+    { name: serviceContent[serviceSlug].name, url: "/services/" + serviceSlug },
   ];
-  return serviceSlug
-    ? [...trail, { name: serviceContent[serviceSlug].name, url: "/services/" + serviceSlug }]
-    : trail;
 }
 
 function verificationMeta(name: string, token: string | undefined) {
@@ -76,7 +73,7 @@ export function pageHead(path: PagePath, serviceSlug?: ServiceSlug) {
     ? { title: service.name + " | " + brandName, description: service.description }
     : pages[path];
   const url = siteOrigin + (service ? "/services/" + serviceSlug : path);
-  const trail = breadcrumbs(path, serviceSlug);
+  const trail = serviceSlug ? breadcrumbs(serviceSlug) : [];
   const graph: Record<string, unknown>[] = [
     {
       "@type": "Organization",

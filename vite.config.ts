@@ -12,6 +12,17 @@ export default defineConfig(({ command }) => ({
     viteReact(),
     tailwindcss(),
     viteTsconfigPaths(),
-    nitro({ preset: command === "serve" ? "node-server" : "vercel" }),
+    nitro({
+      preset: command === "serve" ? "node-server" : "vercel",
+      routeRules: {
+        "/**": {
+          headers: {
+            "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+            "x-content-type-options": "nosniff",
+            "referrer-policy": "strict-origin-when-cross-origin",
+          },
+        },
+      },
+    }),
   ],
 }));

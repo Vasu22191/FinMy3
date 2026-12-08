@@ -1,5 +1,4 @@
-import { breadcrumbs, pageHead } from "@/lib/seo";
-import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Calculator, Eye, Landmark, LineChart, ShieldCheck, Target } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -43,7 +42,6 @@ function AboutPage() {
 
   return (
     <>
-      <SiteBreadcrumbs trail={breadcrumbs("/about")} />
       <section className="about-hero">
         <div className="page-container about-hero-grid">
           <div className="about-hero-copy">
