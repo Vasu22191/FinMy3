@@ -1,3 +1,4 @@
+import { serviceContent, serviceSlugs } from "@/lib/service-content";
 import {
   ArrowRight,
   BarChart3,
@@ -86,7 +87,7 @@ export function ServiceGrid({ limit }: { limit?: number }) {
         return (
           <article key={service.name} className="service-item">
             <span className="icon-tile"><Icon size={21} aria-hidden="true" /></span>
-            <h3 className="mt-5 text-lg font-extrabold text-foreground">{service.name}</h3>
+            <h3 className="mt-5 text-lg font-extrabold text-foreground"><Link className="hover:underline" to="/services/$slug" params={{ slug: service.slug }}>{service.name}</Link></h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{service.short}</p>
             {limit == null && (
               <div className="mt-4 border-t border-border pt-4">
@@ -103,6 +104,16 @@ export function ServiceGrid({ limit }: { limit?: number }) {
           </article>
         );
       })}
+      {limit == null && serviceSlugs.filter((slug) => !services.some((service) => service.slug === slug)).map((slug) => (
+        <article key={slug} className="service-item">
+          <span className="icon-tile"><CircleDollarSign size={21} aria-hidden="true" /></span>
+          <h3 className="mt-5 text-lg font-extrabold text-foreground">
+            <Link className="hover:underline" to="/services/$slug" params={{ slug }}>{serviceContent[slug].name}</Link>
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{serviceContent[slug].description}</p>
+        </article>
+      ))}
+
     </div>
   );
 }

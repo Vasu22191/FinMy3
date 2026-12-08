@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { appsScriptUrl } from "@/lib/finmytri";
+import { getAppsScriptUrl } from "@/lib/enquiry-config.server";
 import { validateEnquiry, type EnquiryFields } from "@/lib/enquiry-validation";
 
 type AppsScriptResult = {
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/api/enquiry")({
           return jsonResponse({ ok: false, message: "Cross-origin form submission is not allowed." }, 403);
         }
 
+        const appsScriptUrl = getAppsScriptUrl();
         if (!appsScriptUrl) {
           return jsonResponse({ ok: false, message: "The enquiry service is not configured. Please contact us directly." }, 503);
         }
@@ -38,18 +39,18 @@ export const Route = createFileRoute("/api/enquiry")({
           return jsonResponse({ ok: false, message: "Invalid enquiry data." }, 400);
         }
 
-        if (typeof input.website === "string" && input.website.trim()) {
+        if (typeof input["website"] === "string" && input["website"].trim()) {
           return jsonResponse({ ok: false, message: "Enquiry could not be submitted." }, 400);
         }
 
         const fields: EnquiryFields = {
-          fullName: typeof input.fullName === "string" ? input.fullName.trim() : "",
-          email: typeof input.businessEmail === "string" ? input.businessEmail.trim() : "",
-          phone: typeof input.phoneNumber === "string" ? input.phoneNumber.trim() : "",
-          company: typeof input.companyName === "string" ? input.companyName.trim() : "",
-          country: typeof input.country === "string" ? input.country.trim() : "",
-          service: typeof input.serviceRequired === "string" ? input.serviceRequired.trim() : "",
-          message: typeof input.message === "string" ? input.message.trim() : "",
+          fullName: typeof input["fullName"] === "string" ? input["fullName"].trim() : "",
+          email: typeof input["businessEmail"] === "string" ? input["businessEmail"].trim() : "",
+          phone: typeof input["phoneNumber"] === "string" ? input["phoneNumber"].trim() : "",
+          company: typeof input["companyName"] === "string" ? input["companyName"].trim() : "",
+          country: typeof input["country"] === "string" ? input["country"].trim() : "",
+          service: typeof input["serviceRequired"] === "string" ? input["serviceRequired"].trim() : "",
+          message: typeof input["message"] === "string" ? input["message"].trim() : "",
         };
         const errors = validateEnquiry(fields);
         if (Object.keys(errors).length > 0) {

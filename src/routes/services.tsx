@@ -1,33 +1,26 @@
+import { breadcrumbs, pageHead } from "@/lib/seo";
+import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ContactCallout, PageIntro, ServiceGrid } from "@/components/finmytri-sections";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Financial Services | FinMy3" },
-      { name: "description", content: "Explore financial consulting, forecasting, cash flow, reporting, virtual CFO, finance process, accounting systems, and cross-border tax research support." },
-      { property: "og:url", content: "https://www.finmy3global.com/services" },
-      { property: "og:title", content: "Financial Services | FinMy3" },
-      { property: "og:description", content: "Explore financial consulting, forecasting, cash flow, reporting, virtual CFO, finance process, accounting systems, and cross-border tax research support." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.finmy3global.com/services" }],
-  }),
+  head: () => pageHead("/services"),
   component: ServicesPage,
 });
 
 function ServicesPage() {
   return (
     <>
+      <SiteBreadcrumbs trail={breadcrumbs("/services")} />
       <PageIntro
         eyebrow="Our Services"
-        title="Complete Financial Solutions to Help Your Business Grow"
-        description="At FinMy3, we provide reliable financial services that help businesses simplify operations, maintain compliance, and make smarter financial decisions."
+        title="Financial Consulting Services"
+        description="FinMy3Global helps businesses keep financial records, review performance, and plan for cash flow, growth, and compliance."
       />
       <section className="page-content">
         <div className="page-container">
+          <h2 className="section-title mb-6">Explore our services</h2>
           <ServiceGrid />
         </div>
       </section>

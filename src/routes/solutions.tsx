@@ -1,3 +1,5 @@
+import { breadcrumbs, pageHead } from "@/lib/seo";
+import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, BriefcaseBusiness, ChartNoAxesCombined, Globe2, Rocket } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -9,24 +11,14 @@ import { solutions } from "@/lib/finmytri";
 const icons = [Rocket, BriefcaseBusiness, ChartNoAxesCombined, Globe2];
 
 export const Route = createFileRoute("/solutions")({
-  head: () => ({
-    meta: [
-      { title: "Business Solutions | FinMy3" },
-      { name: "description", content: "See how FinMy3 supports startups, small businesses, growing companies, and international businesses with practical financial guidance." },
-      { property: "og:url", content: "https://www.finmy3global.com/solutions" },
-      { property: "og:title", content: "Business Solutions | FinMy3" },
-      { property: "og:description", content: "See how FinMy3 supports startups, small businesses, growing companies, and international businesses with practical financial guidance." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.finmy3global.com/solutions" }],
-  }),
+  head: () => pageHead("/solutions"),
   component: SolutionsPage,
 });
 
 function SolutionsPage() {
   return (
     <>
+      <SiteBreadcrumbs trail={breadcrumbs("/solutions")} />
       <PageIntro eyebrow="Solutions" title="Financial guidance shaped around your stage" description="Every business has different questions. FinMy3 helps connect the financial work to the needs and opportunities in front of you." />
       <section className="page-content">
         <div className="page-container grid gap-4">

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -15,18 +16,7 @@ import {
 } from "@/components/finmytri-sections";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "FinMy3 | Smarter Financial Decisions" },
-      { name: "description", content: "Financial consulting and virtual CFO support to help businesses plan with clarity and make stronger financial decisions." },
-      { property: "og:url", content: "https://www.finmy3global.com/" },
-      { property: "og:title", content: "FinMy3 | Smarter Financial Decisions" },
-      { property: "og:description", content: "Financial consulting and virtual CFO support to help businesses plan with clarity and make stronger financial decisions." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.finmy3global.com/" }],
-  }),
+  head: () => pageHead("/"),
   component: Index,
 });
 
@@ -60,7 +50,7 @@ function Index() {
           <div className="hero-copy">
             <p className="eyebrow"><Sparkles size={15} aria-hidden="true" /> Financial clarity for your next move</p>
             <h1 className="display-title mt-5">Smarter Financial Decisions. <span className="text-brand">Stronger Businesses.</span></h1>
-            <p className="hero-description mt-5">Empowering businesses with smarter financial insights, strategic planning, and expert financial management.</p>
+            <p className="hero-description mt-5">FinMy3Global provides financial consulting, accounting and bookkeeping, virtual CFO support, and financial planning for startups and growing businesses.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="brand" size="lg" className="!text-white"><a href="/services">Explore Our Services <ArrowRight aria-hidden="true" /></a></Button>
               <Button asChild variant="outline" size="lg"><a href="/contact">Get Started <ArrowUpRight aria-hidden="true" /></a></Button>
@@ -105,6 +95,7 @@ function Index() {
                 </div>
               </div>
 
+              <p className="mt-2 text-center text-xs text-muted-foreground">Illustrative dashboard with sample figures</p>
               <div className="dashboard-carousel-footer">
                 <div className="dashboard-dots" aria-label="Choose dashboard slide">
                   {dashboardSlides.map((item, index) => (

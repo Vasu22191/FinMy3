@@ -45,16 +45,16 @@ Copy `.env.example` to `.env` and configure the values:
 
 ```env
 VITE_WHATSAPP_NUMBER=COUNTRYCODE_MOBILE_NUMBER
-VITE_GOOGLE_APPS_SCRIPT_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
 VITE_LINKEDIN_URL=
 VITE_INSTAGRAM_URL=
 VITE_FACEBOOK_URL=
+GOOGLE_APPS_SCRIPT_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
 GMAIL_TO_ADDRESS=your-address@gmail.com
 ```
 
 `VITE_WHATSAPP_NUMBER` must contain only the international digits. For example: `919876543210`.
 
-The `VITE_GOOGLE_APPS_SCRIPT_URL` is public browser configuration. Never place Gmail app passwords or private credentials in variables beginning with `VITE_`.
+Configure the Apps Script web app URL as the server-side `GOOGLE_APPS_SCRIPT_URL`. The server accepts the legacy `VITE_GOOGLE_APPS_SCRIPT_URL` during migration. Keep deployment credentials and other private values out of `VITE_` variables.
 
 ### Start the Website
 
@@ -83,7 +83,7 @@ npm run test
 5. If `SPREADSHEET_ID` is not set, the script uses the spreadsheet bound to the Apps Script project.
 6. Save the project and deploy it as a Web App.
 7. Configure **Execute as: Me** and **Who has access: Anyone**.
-8. Copy the generated `/exec` URL into `VITE_GOOGLE_APPS_SCRIPT_URL`.
+8. Copy the generated `/exec` URL into `GOOGLE_APPS_SCRIPT_URL`.
 9. Redeploy after script changes and grant Gmail and Sheets permissions when requested.
 10. Set the `Enquiries` table's **Mobile Number** column type to **Text**.
 11. Run `repairPhoneNumberCells()` once after deploying to repair existing phone formula errors.
@@ -120,7 +120,7 @@ vercel --prod
 Add the production environment variables in the Vercel dashboard or with:
 
 ```bash
-vercel env add VITE_GOOGLE_APPS_SCRIPT_URL
+vercel env add GOOGLE_APPS_SCRIPT_URL
 vercel env add VITE_WHATSAPP_NUMBER
 vercel env add GMAIL_TO_ADDRESS
 ```

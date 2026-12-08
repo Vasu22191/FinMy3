@@ -3,5 +3,14 @@
   "framework": "tanstack-start",
   "buildCommand": "npm run build",
   "installCommand": "npm install",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.finmy3global.com" }],
+      "destination": "https://finmy3global.com/:path*",
+      "permanent": true
+    }
+  ]
 }

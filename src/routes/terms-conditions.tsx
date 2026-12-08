@@ -1,23 +1,16 @@
+import { breadcrumbs, pageHead } from "@/lib/seo";
+import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/terms-conditions")({
-  head: () => ({
-    meta: [
-      { title: "Terms and Conditions | FinMy3" },
-      { name: "description", content: "Review the terms for using the FinMy3 website and its general financial consulting information." },
-      { property: "og:url", content: "https://www.finmy3global.com/terms-conditions" },
-      { property: "og:title", content: "Terms and Conditions | FinMy3" },
-      { property: "og:description", content: "Review the terms for using the FinMy3 website and its general financial consulting information." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.finmy3global.com/terms-conditions" }],
-  }),
+  head: () => pageHead("/terms-conditions"),
   component: TermsPage,
 });
 
 function TermsPage() {
   return (
+    <>
+      <SiteBreadcrumbs trail={breadcrumbs("/terms-conditions")} />
     <section className="page-content">
       <div className="page-container max-w-4xl">
         <p className="eyebrow">FinMy3</p>
@@ -43,5 +36,6 @@ function TermsPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 export const services = [
   {
+    slug: "accounting-bookkeeping",
     name: "Accounting & Bookkeeping",
     short: "Accurate financial records, transaction management, and organized bookkeeping to keep your business financially healthy.",
     description:
@@ -7,6 +8,7 @@ export const services = [
     benefit: "Keep your financial records accurate, organized, and ready for informed decisions.",
   },
   {
+    slug: "virtual-cfo",
     name: "Virtual CFO Services",
     short: "Strategic financial guidance, budgeting, cash flow management, and financial planning to support business growth.",
     description:
@@ -14,6 +16,7 @@ export const services = [
     benefit: "Turn financial information into clear direction for growth and performance.",
   },
   {
+    slug: "tax-compliance-support",
     name: "Tax Compliance & Support",
     short: "Assistance with tax planning, regulatory compliance, tax documentation, and timely filing support.",
     description:
@@ -21,6 +24,7 @@ export const services = [
     benefit: "Stay organized and compliant with tax requirements and deadlines.",
   },
   {
+    slug: "financial-reporting",
     name: "Financial Reporting",
     short: "Clear and insightful financial reports that help you understand business performance and make informed decisions.",
     description:
@@ -28,6 +32,7 @@ export const services = [
     benefit: "Understand business performance with reporting that supports timely decisions.",
   },
   {
+    slug: "financial-modelling-strategy",
     name: "Financial Modelling & Financial Strategy",
     short: "Financial forecasting, scenario analysis, and strategic planning to help businesses prepare for the future.",
     description:
@@ -59,7 +64,7 @@ export const solutions = [
   },
 ] as const;
 
-const configuredWhatsApp = import.meta.env["VITE_WHATSAPP_NUMBER"]?.trim() ?? "";
+const configuredWhatsApp = import.meta.env.VITE_WHATSAPP_NUMBER?.trim() ?? "";
 export const whatsappNumber = configuredWhatsApp.replace(/\D/g, "");
 export const whatsappUrl = whatsappNumber
   ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -67,12 +72,10 @@ export const whatsappUrl = whatsappNumber
     )}`
   : "";
 
-export const appsScriptUrl = import.meta.env["VITE_GOOGLE_APPS_SCRIPT_URL"]?.trim() ?? "";
-
 const socialEntries = [
-  ["LinkedIn", import.meta.env["VITE_LINKEDIN_URL"]],
-  ["Instagram", import.meta.env["VITE_INSTAGRAM_URL"]],
-  ["Facebook", import.meta.env["VITE_FACEBOOK_URL"]],
+  ["LinkedIn", import.meta.env.VITE_LINKEDIN_URL],
+  ["Instagram", import.meta.env.VITE_INSTAGRAM_URL],
+  ["Facebook", import.meta.env.VITE_FACEBOOK_URL],
 ] as const;
 
 export const socialLinks = socialEntries.flatMap(([label, value]) => {

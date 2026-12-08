@@ -11,14 +11,17 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { SiteAnalytics } from "@/components/analytics";
 import { SiteFooter, SiteHeader, WhatsAppButton } from "@/components/site-chrome";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <title>Page Not Found | FinMy3Global</title>
+        <meta name="robots" content="noindex" />
+        <p className="text-7xl font-bold text-foreground">404</p>
+        <h1 className="mt-4 text-xl font-semibold text-foreground">Page not found</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
@@ -71,27 +74,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FinMy3 | Financial Consulting & Virtual CFO" },
-      { name: "description", content: "Financial consulting, planning, and virtual CFO support for clearer business decisions." },
-      { name: "author", content: "FinMy3" },
-      { property: "og:site_name", content: "FinMy3" },
-      { property: "og:url", content: "https://www.finmy3global.com/" },
-      { property: "og:title", content: "FinMy3 | Financial Consulting & Virtual CFO" },
-      { property: "og:description", content: "Financial consulting, planning, and virtual CFO support for clearer business decisions." },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://www.finmy3global.com/finmy3global-logo.png" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Finmy3" },
-      { name: "twitter:image", content: "https://www.finmy3global.com/finmy3global-logo.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.finmy3global.com/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" },
@@ -101,39 +88,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.svg?v=2", type: "image/svg+xml" },
       { rel: "shortcut icon", href: "/favicon.ico?v=2", type: "image/x-icon" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "Organization",
-              "@id": "https://www.finmy3global.com/#organization",
-              name: "FinMy3",
-              url: "https://www.finmy3global.com/",
-              logo: "https://www.finmy3global.com/finmy3global-logo.png",
-            },
-            {
-              "@type": "ProfessionalService",
-              "@id": "https://www.finmy3global.com/#business",
-              name: "FinMy3",
-              url: "https://www.finmy3global.com/",
-              logo: "https://www.finmy3global.com/finmy3global-logo.png",
-              description: "Financial consulting, planning, accounting, reporting, tax support, and virtual CFO services for growing businesses.",
-              areaServed: "International",
-            },
-            {
-              "@type": "WebSite",
-              "@id": "https://www.finmy3global.com/#website",
-              url: "https://www.finmy3global.com/",
-              name: "FinMy3",
-              publisher: { "@id": "https://www.finmy3global.com/#organization" },
-            },
-          ],
-        }),
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -166,6 +120,7 @@ function RootComponent() {
       <main><Outlet /></main>
       <SiteFooter />
       <WhatsAppButton />
+      <SiteAnalytics />
     </QueryClientProvider>
   );
 }

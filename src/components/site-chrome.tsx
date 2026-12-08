@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { services, socialLinks, whatsappUrl } from "@/lib/finmytri";
+import { contactEmail } from "@/lib/seo";
 
 const navigation = [
   { label: "Home", to: "/" as const },
@@ -13,10 +14,17 @@ const navigation = [
   { label: "Contact Us", to: "/contact" as const },
 ];
 
-function HeaderBrandLockup() {
+function BrandLockup({ loading = "eager" }: { loading?: "eager" | "lazy" }) {
   return (
     <Link to="/" className="brand-lockup" aria-label="FinMy3 Global home">
-      <img src="/finmy3global-logo.png" alt="" width={1267} height={437} className="brand-logo" />
+      <img
+        src="/finmy3global-logo.webp"
+        alt=""
+        width={528}
+        height={182}
+        loading={loading}
+        className="brand-logo"
+      />
     </Link>
   );
 }
@@ -27,7 +35,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="page-container site-header-inner">
-        <HeaderBrandLockup />
+        <BrandLockup />
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => (
             <Link
@@ -94,7 +102,7 @@ export function SiteFooter() {
       <div className="page-container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <HeaderBrandLockup />
+            <BrandLockup loading="lazy" />
             <p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">
               Financial consulting and virtual CFO support for clearer business decisions.
             </p>
@@ -123,18 +131,21 @@ export function SiteFooter() {
           <div className="grid content-start gap-3">
             <h2 className="text-sm font-extrabold text-foreground">Services</h2>
             {serviceLinks.map((service) => (
-              <Link key={service.name} className="footer-link" to="/services">
+              <Link key={service.name} className="footer-link" to="/services/$slug" params={{ slug: service.slug }}>
                 {service.name}
               </Link>
             ))}
           </div>
           <div className="grid content-start gap-3">
             <h2 className="text-sm font-extrabold text-foreground">Get in touch</h2>
+            <a className="footer-link" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
             <Link className="footer-link" to="/contact">
-              Send an enquiry
+              Contact Us
             </Link>
             <a className="footer-link" href={whatsappUrl} target="_blank" rel="noreferrer">
-              WhatsApp FinMy3
+              WhatsApp: FinMy3
             </a>
             <Link className="footer-link" to="/privacy-policy">
               Privacy Policy

@@ -1,3 +1,5 @@
+import { breadcrumbs, pageHead } from "@/lib/seo";
+import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Calculator, Eye, Landmark, LineChart, ShieldCheck, Target } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -5,17 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About FinMy3 | Financial Clarity for Business" },
-      { name: "description", content: "Learn about FinMy3's mission, vision, and professional financial solutions for growing businesses." },
-      { property: "og:url", content: "https://www.finmy3global.com/about" },
-      { property: "og:title", content: "About FinMy3 | Financial Clarity for Business" },
-      { property: "og:description", content: "Learn about FinMy3's mission, vision, and professional financial solutions for growing businesses." },
-      { property: "og:type", content: "website" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.finmy3global.com/about" }],
-  }),
+  head: () => pageHead("/about"),
   component: AboutPage,
 });
 
@@ -51,12 +43,13 @@ function AboutPage() {
 
   return (
     <>
+      <SiteBreadcrumbs trail={breadcrumbs("/about")} />
       <section className="about-hero">
         <div className="page-container about-hero-grid">
           <div className="about-hero-copy">
             <p className="about-pill">About FinMy3</p>
             <h1>Simplifying Finance.<br /><span>Empowering Growth.</span></h1>
-            <p className="about-lead">At FinMy3, we believe that effective financial management is the foundation of every successful business.</p>
+            <p className="about-lead">FinMy3Global (FinMy3) helps businesses organize financial records, understand performance, and plan their next decisions.</p>
             <p>We provide comprehensive financial solutions designed to help startups, small businesses, and growing enterprises manage their finances with confidence.</p>
             <p>Our services cover Accounting &amp; Bookkeeping, Virtual CFO Services, Tax Compliance &amp; Support, Financial Reporting, and Financial Modelling &amp; Financial Strategy.</p>
             <p>Our focus is to simplify complex financial processes, support informed decision-making, and help businesses build a stronger financial future.</p>
@@ -65,7 +58,7 @@ function AboutPage() {
             </Button>
           </div>
           <div className="about-hero-image">
-            <img src="/about-finance.svg" alt="Financial dashboard with a laptop, calculator, and growth chart" />
+            <img src="/about-finance.svg" width={760} height={520} alt="Financial dashboard with a laptop, calculator, and growth chart" />
           </div>
         </div>
       </section>
