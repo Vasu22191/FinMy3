@@ -32,7 +32,20 @@ sitemap.window.close();
 const paths = new Set(urls.map(({ pathname }) => pathname));
 assert.equal(paths.size, urls.length, "duplicate sitemap entry");
 assert(paths.has("/") && paths.has("/services") && paths.has("/contact"));
-assert.equal([...paths].filter((path) => path.startsWith("/services/")).length, 9);
+assert.equal([...paths].filter((path) => path.startsWith("/services/")).length, 5);
+for (const [oldSlug, replacement] of [
+  ["mis-reporting", "financial-reporting"],
+  ["budgeting-forecasting", "virtual-cfo"],
+  ["cash-flow-management", "virtual-cfo"],
+  ["financial-planning-analysis", "virtual-cfo"],
+]) {
+  const oldPath = "/services/" + oldSlug;
+  assert(!paths.has(oldPath));
+  const response = await fetchPath(oldPath + "?source=check", { redirect: "manual" });
+  assert.equal(response.status, 308, oldPath);
+  const location = new URL(response.headers.get("location"), server);
+  assert.equal(location.pathname + location.search, "/services/" + replacement + "?source=check");
+}
 
 const titles = new Set();
 const descriptions = new Set();

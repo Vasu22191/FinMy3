@@ -1,13 +1,29 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 
 import { PageIntro } from "@/components/finmytri-sections";
 import { SiteBreadcrumbs } from "@/components/site-breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { breadcrumbs, pageHead } from "@/lib/seo";
-import { isServiceSlug, serviceContent } from "@/lib/service-content";
+import { isServiceSlug, serviceContent, type ServiceSlug } from "@/lib/service-content";
+
+const retiredServices = new Map<string, ServiceSlug>([
+  ["mis-reporting", "financial-reporting"],
+  ["budgeting-forecasting", "virtual-cfo"],
+  ["cash-flow-management", "virtual-cfo"],
+  ["financial-planning-analysis", "virtual-cfo"],
+]);
 
 export const Route = createFileRoute("/services_/$slug")({
   loader: ({ params }) => {
+    const replacement = retiredServices.get(params.slug);
+    if (replacement) {
+      throw redirect({
+        to: "/services/$slug",
+        params: { slug: replacement },
+        search: true,
+        statusCode: 308,
+      });
+    }
     if (!isServiceSlug(params.slug)) throw notFound();
     return { slug: params.slug };
   },

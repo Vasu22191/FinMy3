@@ -65,8 +65,8 @@ export function llmsResponse(full: boolean) {
             [
               "virtual-cfo",
               "accounting-bookkeeping",
-              "cash-flow-management",
-              "mis-reporting",
+              "financial-modelling-strategy",
+              "financial-reporting",
             ] as const
           ).flatMap((slug) => {
             const [question, answer] = serviceContent[slug].faq[0];

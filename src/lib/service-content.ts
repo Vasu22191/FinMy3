@@ -34,8 +34,8 @@ export const serviceContent = {
       "Founders often need to make decisions about hiring, growth, and spending before their business has a full-time finance leader. Historical accounts alone may leave questions about what the company can afford next.",
     offerings: [
       "Review financial performance and priorities with leadership.",
-      "Connect budgets and forecasts to business decisions.",
-      "Monitor cash flow and discuss risks and trade-offs.",
+      "Build budgets, update forecasts, and compare actual results with the plan.",
+      "Review upcoming receipts and payments to flag cash flow pressure.",
     ],
     audience:
       "Founders and leaders at startups and growing businesses who need ongoing financial direction.",
@@ -51,7 +51,7 @@ export const serviceContent = {
         "Startups use financial consulting to understand their cash runway, test growth assumptions, and see how hiring or spending decisions could affect liquidity.",
       ],
     ],
-    related: ["cash-flow-management", "financial-planning-analysis"],
+    related: ["financial-modelling-strategy", "financial-reporting"],
   },
   "tax-compliance-support": {
     name: "Tax Compliance and Support",
@@ -89,7 +89,7 @@ export const serviceContent = {
     offerings: [
       "Summarize financial performance, trends, and cash flow.",
       "Review key indicators and significant changes between periods.",
-      "Structure reports around the questions leadership needs to answer.",
+      "Build recurring MIS reports around the questions leadership needs to answer.",
     ],
     audience:
       "Business owners and finance teams who need a clear, repeatable view of financial results.",
@@ -105,7 +105,7 @@ export const serviceContent = {
         "Monthly reviews can help leadership follow results across periods. Cash or other critical indicators may need more frequent reviews when conditions change quickly.",
       ],
     ],
-    related: ["mis-reporting", "accounting-bookkeeping"],
+    related: ["accounting-bookkeeping", "virtual-cfo"],
   },
   "financial-modelling-strategy": {
     name: "Financial Modelling and Strategy",
@@ -132,115 +132,7 @@ export const serviceContent = {
         "Gather recent financial results, known commitments, and your best estimates for the drivers that matter, such as prices, volumes, operating costs, and payment timing.",
       ],
     ],
-    related: ["budgeting-forecasting", "virtual-cfo"],
-  },
-  "mis-reporting": {
-    name: "MIS Reporting Services",
-    description:
-      "Turn financial results and key indicators into recurring MIS reports that help managers spot changes and follow up on them.",
-    problem:
-      "Managers can miss important changes when teams track performance using different definitions or receive reports too late to act.",
-    offerings: [
-      "Choose indicators and comparisons for recurring management reviews.",
-      "Organize financial and performance trends into a usable report.",
-      "Highlight exceptions for management to investigate.",
-    ],
-    audience:
-      "Owners and operating teams who need a recurring view of performance and responsibility for follow-up.",
-    benefit:
-      "A regular report with consistent definitions helps people focus on the changes that require a decision.",
-    faq: [
-      [
-        "What is MIS reporting?",
-        "Management information system reporting brings selected financial and operating measures into a recurring report so managers can track performance and act on exceptions.",
-      ],
-      [
-        "Which KPIs belong in an MIS report?",
-        "Choose metrics tied to decisions the team makes. Examples include revenue versus plan, gross margin, overdue receivables, and cash available, depending on the business.",
-      ],
-    ],
-    related: ["financial-reporting", "financial-planning-analysis"],
-  },
-  "budgeting-forecasting": {
-    name: "Budgeting and Forecasting Services",
-    description:
-      "Build a budget around your business priorities and update your forecast as revenue, costs, and operating assumptions change.",
-    problem:
-      "A budget can lose value when market conditions change or actual spending repeatedly differs from the original plan.",
-    offerings: [
-      "Translate business priorities into a budget.",
-      "Review actual results against budget assumptions.",
-      "Update forecasts to reflect new information about income, costs, and timing.",
-    ],
-    audience:
-      "Small and growing businesses that need a budget and a practical process for updating it.",
-    benefit:
-      "A current forecast gives leaders time to revisit commitments and evaluate options when the original plan drifts.",
-    faq: [
-      [
-        "How does financial forecasting help businesses?",
-        "Forecasting estimates future results using current information. Businesses use it to anticipate funding or spending needs and respond when actual results change the outlook.",
-      ],
-      [
-        "What is the difference between a budget and a forecast?",
-        "A budget sets a financial plan for a period. A forecast updates the expected outcome as actual results and assumptions change.",
-      ],
-    ],
-    related: ["financial-modelling-strategy", "cash-flow-management"],
-  },
-  "cash-flow-management": {
-    name: "Cash Flow Management Services",
-    description:
-      "Get a clearer view of upcoming cash receipts, payments, and potential shortfalls with cash flow planning and review from FinMy3.",
-    problem:
-      "A business can report a profit and still face cash pressure when customers pay after payroll, supplier bills, or other commitments are due.",
-    offerings: [
-      "Review expected cash receipts and payments.",
-      "Identify periods when upcoming obligations could put pressure on cash.",
-      "Discuss timing assumptions and options in regular cash flow reviews.",
-    ],
-    audience:
-      "Founders and owners managing uneven receipts, working capital pressures, or new spending commitments.",
-    benefit:
-      "A view of when money moves gives leadership time to discuss collection, payment timing, and spending priorities.",
-    faq: [
-      [
-        "How can businesses improve cash flow management?",
-        "Track expected receipts and payments by date, review overdue invoices, and update the forecast regularly. This helps you spot gaps while there is still time to respond.",
-      ],
-      [
-        "Why can a profitable business run short of cash?",
-        "Profit and cash use different timing. Sales may count toward profit before customers pay, while bills and other obligations can require immediate cash.",
-      ],
-    ],
-    related: ["budgeting-forecasting", "virtual-cfo"],
-  },
-  "financial-planning-analysis": {
-    name: "Financial Planning and Analysis",
-    description:
-      "Connect budgets, forecasts, and performance analysis to financial decisions with planning and analysis support from FinMy3.",
-    problem:
-      "A team can have good financial data and still struggle to decide what to do when no one links results to the operating choices that drove them.",
-    offerings: [
-      "Compare actual performance with plans and forecasts.",
-      "Investigate material differences and their drivers.",
-      "Discuss implications for spending, priorities, and future targets.",
-    ],
-    audience:
-      "Leadership teams that need to connect recurring performance reviews with operating and investment decisions.",
-    benefit:
-      "A repeatable review helps teams identify which assumptions should change and which decisions require a closer look.",
-    faq: [
-      [
-        "What is financial planning and analysis?",
-        "Financial planning and analysis, often called FP&A, combines budgeting, forecasting, and performance analysis to support business decisions.",
-      ],
-      [
-        "What is variance analysis?",
-        "Variance analysis compares actual results with a plan or prior period and explains material differences, such as changes in sales volume, pricing, or costs.",
-      ],
-    ],
-    related: ["mis-reporting", "budgeting-forecasting"],
+    related: ["virtual-cfo", "financial-reporting"],
   },
 } as const;
 
